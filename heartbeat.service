@@ -1,0 +1,17 @@
+# /etc/systemd/system/heartbeat.service
+[Unit]
+Description=Ansible Registry Heartbeat
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/heartbeat/env
+ExecStart=/usr/local/bin/registry-heartbeat.sh
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vm-heartbeat
+
+# Don't hard fail if registry is temporarily unreachable
+SuccessExitStatus=0 1

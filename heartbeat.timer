@@ -1,0 +1,13 @@
+# /etc/systemd/system/heartbeat.timer
+[Unit]
+Description=VM Registry Heartbeat Timer
+After=network-online.target
+
+[Timer]
+OnBootSec=60
+OnUnitActiveSec=900
+AccuracySec=30
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target
